@@ -1,0 +1,44 @@
+Flash Linear Attention (FLA)
+Copyright (c) 2023-2026 Songlin Yang, Yu Zhang, Zhiyuan Li
+Repository: https://github.com/fla-org/flash-linear-attention
+Revision: b9afc14acc1545ba4149f16895e945962ddaf9a9
+License: MIT (https://github.com/fla-org/flash-linear-attention/blob/b9afc14acc1545ba4149f16895e945962ddaf9a9/LICENSE)
+
+The reverse Gated Delta Rule state scan in
+models/qwen3_5_dllm/kernels/_chunk_state_triton.py is narrowly adapted from:
+https://github.com/fla-org/flash-linear-attention/blob/b9afc14acc1545ba4149f16895e945962ddaf9a9/fla/ops/common/chunk_delta_h.py
+
+The adaptation adds independent gradients at exposed chunk-start states. It
+retains FLA's flattened one-dimensional launch grid and MIT source header.
+
+The fused small-block Gated Delta Rule kernels in
+models/qwen3_5_dllm/kernels/fused_gated_delta.py adapt FLA's recurrent state
+tiling, grouped-value-head mapping, and reverse pointer traversal from:
+https://github.com/fla-org/flash-linear-attention/blob/b9afc14acc1545ba4149f16895e945962ddaf9a9/fla/ops/gated_delta_rule/fused_recurrent.py
+https://github.com/fla-org/flash-linear-attention/blob/b9afc14acc1545ba4149f16895e945962ddaf9a9/fla/ops/delta_rule/fused_recurrent.py
+
+The two-stream block-final read, BF16 replay checkpoints, and gated replay
+backward are repository-specific extensions; upstream fused Gated Delta Rule
+does not provide a backward implementation at this revision.
+
+MIT License
+
+Copyright (c) 2023-2026 Songlin Yang, Yu Zhang, Zhiyuan Li
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
